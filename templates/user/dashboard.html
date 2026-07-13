@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Welcome, {{ session.get('name') }}</h3>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card p-3 text-center"><h2>{{ open_trek_count }}</h2><p class="mb-0">Open Treks to Explore</p></div></div>
+  <div class="col-md-4"><div class="card p-3 text-center"><h2>{{ booked|length }}</h2><p class="mb-0">My Upcoming Treks</p></div></div>
+  <div class="col-md-4"><div class="card p-3 text-center"><h2>{{ waitlisted|length }}</h2><p class="mb-0">On Waitlist</p></div></div>
+</div>
+
+<a href="{{ url_for('user.browse_treks') }}" class="btn btn-success mb-4">Browse Open Treks</a>
+
+<h5>Upcoming Booked Treks</h5>
+<table class="table table-bordered bg-white">
+  <thead><tr><th>Trek</th><th>Location</th><th>Start Date</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for b in booked %}
+    <tr>
+      <td>{{ b.trek.name }}</td>
+      <td>{{ b.trek.location }}</td>
+      <td>{{ b.trek.start_date or '-' }}</td>
+      <td><span class="badge badge-status-{{ b.trek.status }}">{{ b.trek.status }}</span></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center text-muted">No upcoming treks yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

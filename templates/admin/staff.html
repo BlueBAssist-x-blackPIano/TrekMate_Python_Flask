@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Manage Staff{% endblock %}
+{% block content %}
+<h3 class="mb-4">Manage Trek Staff</h3>
+
+<form method="GET" class="row g-2 mb-4">
+  <div class="col-auto"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search by name or email"></div>
+  <div class="col-auto"><button type="submit" class="btn btn-outline-secondary">Search</button></div>
+</form>
+
+<table class="table table-bordered bg-white align-middle">
+  <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Approved</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for s in staff_members %}
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.email }}</td>
+      <td>{{ s.staff_profile.contact_details or '-' }}</td>
+      <td>
+        {% if s.staff_profile.approved %}
+          <span class="badge bg-success">Approved</span>
+        {% else %}
+          <span class="badge bg-secondary">Pending</span>
+        {% endif %}
+      </td>
+      <td>
+        <span class="badge {{ 'bg-danger' if s.status == 'blacklisted' else 'bg-success' }}">{{ s.status }}</span>
+      </td>
+      <td>
+        {% if not s.staff_profile.approved %}
+        <form method="POST" action="{{ url_for('admin.approve_staff', user_id=s.id) }}" class="d-inline">
+          <button class="btn btn-sm btn-success">Approve</button>
+        </form>
+        {% endif %}
+        <form method="POST" action="{{ url_for('admin.toggle_blacklist_staff', user_id=s.id) }}" class="d-inline">
+          <button class="btn btn-sm {{ 'btn-outline-success' if s.status == 'blacklisted' else 'btn-outline-danger' }}">
+            {{ 'Reactivate' if s.status == 'blacklisted' else 'Blacklist' }}
+          </button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="text-center text-muted">No staff registrations yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

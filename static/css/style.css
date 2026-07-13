@@ -1,0 +1,15 @@
+body { font-family: "Segoe UI", Arial, sans-serif; }
+
+.badge-status-Pending   { background-color: #adb5bd; }
+.badge-status-Approved  { background-color: #0dcaf0; }
+.badge-status-Open      { background-color: #198754; }
+.badge-status-Closed    { background-color: #dc3545; }
+.badge-status-Ongoing   { background-color: #fd7e14; }
+.badge-status-Completed { background-color: #6f42c1; }
+
+.badge-booking-Booked     { background-color: #198754; }
+.badge-booking-Waitlisted { background-color: #ffc107; color: #000; }
+.badge-booking-Cancelled  { background-color: #dc3545; }
+.badge-booking-Completed  { background-color: #6f42c1; }
+
+.card { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }

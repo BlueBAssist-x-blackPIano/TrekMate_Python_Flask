@@ -181,10 +181,11 @@ def toggle_blacklist_user(user_id):
 
 
 # ---------- Bookings / global history ----------
-
 @admin_bp.route("/bookings")
 @role_required("admin")
 def bookings():
+    """Admin can view every booking/trekking-history record,
+    optionally filtered by status, to audit the whole system at a glance."""
     status_filter = request.args.get("status", "").strip()
     query = Booking.query
     if status_filter:

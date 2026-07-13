@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<h3 class="mb-4">My Trekking History</h3>
+
+<form method="GET" class="row g-2 mb-4">
+  <div class="col-auto">
+    <select name="status" class="form-select">
+      <option value="">All statuses</option>
+      {% for s in ['Booked','Waitlisted','Cancelled','Completed'] %}
+        <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto"><button class="btn btn-outline-secondary">Filter</button></div>
+</form>
+
+<table class="table table-bordered bg-white align-middle">
+  <thead><tr><th>Trek</th><th>Location</th><th>Booking Date</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for b in bookings %}
+    <tr>
+      <td>{{ b.trek.name }}</td>
+      <td>{{ b.trek.location }}</td>
+      <td>{{ b.booking_date.strftime('%d %b %Y, %H:%M') }}</td>
+      <td><span class="badge badge-booking-{{ b.status }}">{{ b.status }}</span></td>
+      <td>
+        {% if b.status in ['Booked', 'Waitlisted'] %}
+        <form method="POST" action="{{ url_for('user.cancel_booking', booking_id=b.id) }}">
+          <button class="btn btn-sm btn-outline-danger">Cancel</button>
+        </form>
+        {% else %}
+        &mdash;
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="text-center text-muted">No bookings yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

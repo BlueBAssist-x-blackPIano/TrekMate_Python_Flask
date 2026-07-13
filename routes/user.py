@@ -95,6 +95,54 @@ def book_trek(trek_id):
 
     return redirect(url_for("user.browse_treks"))
 
+@user_bp.route("/booking/<int:booking_id>/cancel", methods=["POST"])
+@role_required("user")
+def cancel_booking(booking_id):
+    user_id = session["user_id"]
+    booking = Booking.query.get_or_404(booking_id)
+
+    if booking.user_id != user_id:
+        flash("You cannot modify this booking.", "danger")
+        return redirect(url_for("user.my_bookings"))
+
+    if booking.status not in ("Booked", "Waitlisted"):
+        flash("This booking can no longer be cancelled.", "warning")
+        return redirect(url_for("user.my_bookings"))
+
+    was_confirmed = booking.status == "Booked"
+    booking.status = "Cancelled"
+    trek = booking.trek
+
+    if was_confirmed:
+        trek.available_slots += 1
+        # unique feature: auto-promote the earliest waitlisted booking into the freed seat
+        next_in_line = (Booking.query.filter_by(trek_id=trek.id, status="Waitlisted")
+                         .order_by(Booking.booking_date).first())
+        if next_in_line:
+            next_in_line.status = "Booked"
+            next_in_line.promoted_notified = False   # they'll be told on their next dashboard visit
+            trek.available_slots -= 1
+
+    db.session.commit()
+    flash("Booking cancelled.", "info")
+    return redirect(url_for("user.my_bookings"))
+
+
+@user_bp.route("/bookings")
+@role_required("user")
+def my_bookings():
+    """Complete trekking history for this user, newest first.
+    Optional status filter lets the user isolate e.g. only Completed treks."""
+    user_id = session["user_id"]
+    _notify_promotions(user_id)
+
+    status_filter = request.args.get("status", "").strip()
+    query = Booking.query.filter_by(user_id=user_id)
+    if status_filter:
+        query = query.filter_by(status=status_filter)
+    bookings = query.order_by(Booking.booking_date.desc()).all()
+
+    return render_template("user/bookings.html", bookings=bookings, status_filter=status_filter)
 
 @user_bp.route("/profile", methods=["GET", "POST"])
 @role_required("user")

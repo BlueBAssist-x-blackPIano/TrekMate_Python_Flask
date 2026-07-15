@@ -2,20 +2,19 @@
 {% block title %}All Bookings{% endblock %}
 {% block content %}
 <h3 class="mb-4">All Bookings & Trekking History</h3>
-
 <form method="GET" class="row g-2 mb-4">
   <div class="col-auto">
     <select name="status" class="form-select">
       <option value="">All statuses</option>
       {% for s in ['Booked','Waitlisted','Cancelled','Completed','Missed'] %}
-        <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>
-          {{ "Completed - Could Not Book" if s == "Missed" else s }}
-        </option>
+      <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>
+        {{ "Completed - Could Not Book" if s == "Missed" else s }}
+      </option>
+      {% endfor %}
     </select>
   </div>
   <div class="col-auto"><button type="submit" class="btn btn-outline-secondary">Filter</button></div>
 </form>
-
 <table class="table table-bordered bg-white align-middle">
   <thead><tr><th>ID</th><th>User</th><th>Trek</th><th>Booking Date</th><th>Status</th></tr></thead>
   <tbody>

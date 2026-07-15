@@ -13,3 +13,4 @@ body { font-family: "Segoe UI", Arial, sans-serif; }
 .badge-booking-Completed  { background-color: #6f42c1; }
 
 .card { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.badge-booking-Missed { background-color: #6c757d; color: #fff; }

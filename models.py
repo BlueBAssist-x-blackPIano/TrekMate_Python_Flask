@@ -87,7 +87,7 @@ class Booking(db.Model):
     trek_id = db.Column(db.Integer, db.ForeignKey("treks.id"), nullable=False)
     booking_date = db.Column(db.DateTime, default=datetime.utcnow)
     status = db.Column(db.String(20), nullable=False, default="Booked")
-    # Booked | Waitlisted | Cancelled | Completed
+    # Booked | Waitlisted | Cancelled | Completed | Missed
 
     # flips to False the moment a waitlisted booking is auto-promoted;
     # the dashboard flashes a one-time notice, then flips it back to True

@@ -65,6 +65,8 @@ def update_trek(trek_id):
         if new_status == "Completed":
             # every still-booked trekker on this trek is marked Completed too
             Booking.query.filter_by(trek_id=trek.id, status="Booked").update({"status": "Completed"})
+            # anyone still waitlisted never got a seat before the trek ended
+            Booking.query.filter_by(trek_id=trek.id, status="Waitlisted").update({"status": "Missed"})
 
     total_slots = request.form.get("total_slots", type=int)
     if total_slots is not None:

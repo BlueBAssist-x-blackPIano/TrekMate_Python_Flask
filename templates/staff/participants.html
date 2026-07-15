@@ -12,7 +12,11 @@
       <td>{{ b.user.name }}</td>
       <td>{{ b.user.email }}</td>
       <td>{{ b.booking_date.strftime('%d %b %Y, %H:%M') }}</td>
-      <td><span class="badge badge-booking-{{ b.status }}">{{ b.status }}</span></td>
+      <td>
+        <span class="badge badge-booking-{{ b.status }}">
+          {{ "Completed - Could Not Book" if b.status == "Missed" else b.status }}
+        </span>
+      </td>
     </tr>
     {% else %}
     <tr><td colspan="4" class="text-center text-muted">No one has booked this trek yet.</td></tr>
